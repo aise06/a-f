@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> invetation Ali&Fagr</title>
+    <!-- أرقى الخطوط الكلاسيكية العالمية لتطابق صور التصاميم الأصلية بالملي -->
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Alex+Brush&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --royal-burgundy: #4b0000; /* العنابي الملكي المخملي الداكن */
+            --rose-accent: #f3f3f3; /* الأحمر الجوري العتيق للورود */
+            --royal-gold: #fdfdfd; /* الذهب الإيطالي المعتق */
+            --cream-ivory: #f3f3f3; /* الأوف وايت العاجي الفاخر المريح للعين */
+            --text-dark: #270000; /* نصوص داكنة متناسقة */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #0d0003;
+            color: var(--text-dark);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        /* حاوية الموبايل لضمان ثبات ومثالية العرض على كافة الأجهزة بالسنتر مية بالمية */
+        .phone-container {
+            width: 100%;
+            max-width: 450px;
+            height: 100vh;
+            background-color: var(--cream-ivory);
+            position: relative;
+            overflow-y: auto; /* يمنع التمرير بالبداية لحين فتح الظرف */
+            overflow-x: hidden;
+            -webkit-overflow-scrolling: touch; /* هذا السطر ضروري جداً لهواتف الآيفون ليكون التمرير ناعماً */
+            scroll-behavior: smooth;
+            box-shadow: 0 0 60px rgba(0, 0, 0, 0.95);
+            display: flex;
+            flex-direction: column;
+            
+            
+        }
+
+        .phone-container::-webkit-scrollbar {
+            width: 0px;
+        }
+
+        /* كانفس تساقط بتلات الورد الجوري الأحمر الخلفي */
+        #petals-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        /* --- 1. تصميم شاشة الظرف العنابي الفخم (نسخة طبق الأصل مية بالمية) --- */
+        #envelope-wrapper {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            pointer-events: auto;
+        }
+
+        /* النصف العلوي للظرف المطوي */
+        .envelope-half-top {
+            width: 100%;
+            height: 50%;
+            background: linear-gradient(135deg, #1f0003 0%, var(--royal-burgundy) 100%);
+            position: relative;
+            transition: transform 1.6s cubic-bezier(0.77, 0, 0.175, 1);
+            border-bottom: 2px solid var(--royal-gold);
+            box-shadow: inset 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        /* النصف السفلي للظرف المطوي */
+        .envelope-half-bottom {
+            width: 100%;
+            height: 50%;
+            background: linear-gradient(315deg, #1f0003 0%, var(--royal-burgundy) 100%);
+            position: relative;
+            transition: transform 1.6s cubic-bezier(0.77, 0, 0.175, 1);
+            border-top: 2px solid var(--royal-gold);
+            box-shadow: inset 0 -20px 40px rgba(0,0,0,0.5);
+        }
+
+        /* حركة الانقسام عند النقر والفتح الفعلي */
+        .envelope-opened .envelope-half-top {
+            transform: translateY(-100%);
+        }
+        .envelope-opened .envelope-half-bottom {
+            transform: translateY(100%);
+        }
+
+        /* منطقة الدائرة العاجية بالوسط تماماً وبدون أي ميلان صفح */
+        .seal-trigger-area {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 110;
+            cursor: pointer;
+            transition: all 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+        }
+
+        .envelope-opened .seal-trigger-area {
+            opacity: 0;
+            visibility: hidden;
+            transform: translate(-50%, -50%) scale(0.2);
+            pointer-events: none;
+        }
+
+        /* الدائرة الورقية العاجية المطابقة بالملي للصورة الأولى المرسومة */
+        .envelope-circle-paper {
+            width: 150px;
+            height: 150px;
+            background-color: var(--cream-ivory);
+            border-radius: 50%;
+            border: 2px solid var(--royal-gold);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4), inset 0 0 20px rgba(207, 174, 112, 0.25);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            text-align: center;
+            position: relative;
+            animation: floatSeal 4s ease-in-out infinite alternate;
+        }
+
+        /* خطوط وإطارات الدائرة الأصلية الرفيعة */
+        .envelope-circle-paper::after {
+            content: '';
+            position: absolute;
+            top: 8px; left: 8px; right: 8px; bottom: 8px;
+            border: 1.5px solid rgba(68, 0, 0, 0.45);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        /* الأسماء والـ OPEN داخل الدائرة بخطوط كلاسيكية دقيقة جداً مع أوراق ذهبية ناعمة */
+        .circle-names {
+            font-family: 'Playfair Display', serif;
+            font-size: 0.95rem;
+            color: var(--royal-burgundy);
+            letter-spacing: 2px;
+            line-height: 1.4;
+            font-weight: 700;
+            text-transform: uppercase;
+            position: relative;
+        }
+
+        .circle-leaf-left {
+            position: absolute;
+            left: -18px; top: 12px;
+            font-size: 0.72rem;
+            color: var(--royal-gold);
+            transform: rotate(-35deg);
+        }
+
+        .circle-leaf-right {
+            position: absolute;
+            right: -18px; bottom: 12px;
+            font-size: 0.72rem;
+            color: var(--royal-gold);
+            transform: rotate(145deg);
+        }
+
+        .circle-open-text {
+            font-family: 'Amiri', serif;
+            font-size: 0.75rem;
+            color: var(--royal-gold);
+            letter-spacing: 3px;
+            margin-top: 8px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .appuyez-text {
+            color: #ffffff;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 0.85rem;
+            margin-top: 25px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+            animation: pulseText 2s infinite alternate;
+        }
+
+        .appuyez-arabic {
+            font-family: 'Amiri', serif;
+            font-size: 1.25rem;
+            color: var(--royal-gold);
+            margin-top: 5px;
+            font-weight: 600;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .gold-divider-line {
+            width: 60px;
+            height: auto;
+            margin-top: 10px;
+            opacity: 0.8;
+        }
+
+
+        /* --- 2. محتويات الدعوة الداخلية بالأوف وايت والعنابي --- */
+        #invitation-content {
+            opacity: 0;
+            transition: opacity 1.5s ease 0.3s;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            background-color: var(--cream-ivory);
+        }
+
+        .envelope-opened #invitation-content {
+            opacity: 1;
+        }
+
+        /* الشريحة الأولى: الثريا المتلألئة والستائر الجانبية العنابية والورد الجوري العائلي */
+        .slide-chandelier-header {
+            width: 100%;
+            height: 100vh;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: 50px 20px 30px 20px;
+            background: linear-gradient(to bottom, rgba(97, 6, 6, 0.3), var(--cream-ivory));
+            overflow: hidden;
+            border-bottom: 2px solid var(--royal-gold);
+        }
+
+        /* ستائر حريرية عنابية فاخرة على الجوانب كما في الصورة 2 */
+        .velvet-curtain-left {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 120px;
+            height: 100%;
+            background: linear-gradient(to right, rgba(74, 1, 12, 0.3), transparent);
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .velvet-curtain-right {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 120px;
+            height: 100%;
+            background: linear-gradient(to left, rgba(74, 1, 12, 0.3), transparent);
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        /* ثريا كريستال ملكية معلقة (SVG) فائقة الدقة والتوهج الدافئ */
+        .chandelier-svg {
+            width: 230px;
+            height: auto;
+            filter: drop-shadow(0 8px 20px rgba(207, 174, 112, 0.5));
+            animation: swingChandelier 4.5s ease-in-out infinite alternate;
+            z-index: 3;
+        }
+
+        /* بوكيه ورد جوري أحمر وعنابي فاخر يزين الجزء العلوي والشاشات */
+        .rose-decor-top {
+            position: absolute;
+            top: -15px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            pointer-events: none;
+            z-index: 4;
+            opacity: 0.95;
+        }
+
+        .rose-decor-top svg {
+            width: 300px;
+            height: auto;
+        }
+
+        .wedding-main-titles-box {
+            text-align: center;
+            margin-top: -10px;
+            z-index: 4;
+        }
+
+        .cursive-names-en {
+            font-family: 'Alex Brush', cursive;
+            font-size: 4.5rem;
+            color: var(--primary-burgundy);
+            text-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            line-height: 1.1;
+        }
+
+        .arabic-names-bold {
+            font-family: 'Amiri', serif;
+            font-size: 2.8rem;
+            color: var(--primary-burgundy);
+            margin-top: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .chandelier-date-en {
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            letter-spacing: 4px;
+            color: #715d65;
+            margin-top: 20px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        /* سيلويت الورد الجوري الأحمر الفاخر بأسفل الشريحة الأولى بدل النخيل */
+        .roses-vector-footer {
+            width: 100%;
+            height: 120px;
+            background: linear-gradient(to top, var(--cream-ivory), transparent);
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            padding: 0 10px;
+            z-index: 3;
+            opacity: 0.95;
+        }
+
+        .roses-vector-footer svg {
+            width: 320px;
+            height: auto;
+        }
+
+
+        /* --- الشريحة الثانية: كارت زوايا الورد وعناصر الدعوة --- */
+        .slide-royal-arch-card {
+            width: 100%;
+            padding: 50px 20px;
+            background: linear-gradient(to bottom, var(--cream-ivory), #270000);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border-bottom: 2px solid var(--royal-gold);
+        }
+
+        .scenery-palace-banner {
+            width: 100%;
+            height: 250px;
+            border-radius: 20px;
+            background: linear-gradient(rgba(8, 0, 1, 0.25), rgba(8, 0, 1, 0.25)), 
+                        url('WhatsApp Image 2026-06-17 at 11.53.55 PM (3).jpeg') center/cover no-repeat;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+            margin-bottom: 40px;
+            border: 2px solid var(--royal-gold);
+        }
+
+        .moorish-arch-card {
+            width: 100%;
+            background-color: #ffffff;
+            border-radius: 160px 150px 24px 24px;
+            padding: 65px 25px 45px 25px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.06);
+            border: 3px solid var(--royal-burgundy);
+            text-align: center;
+            position: relative;
+        }
+
+        .moorish-arch-card::before {
+           background-color: transparent !important; /* إزالة الخلفية البيضاء */
+    border: none !important; /* إزالة الإطار */
+    box-shadow: none !important; /* إزالة الظل */
+    padding: 20px 0 !important; /* ضبط المسافات */
+        }
+
+        .rose-accent-corner-left {
+            position: absolute;
+            top: 20px; left: 20px;
+            width: 55px; height: 55px;
+            opacity: 0.9;
+        }
+
+        .rose-accent-corner-right {
+            position: absolute;
+            top: 20px; right: 20px;
+            width: 55px; height: 55px;
+            opacity: 0.9;
+            transform: scaleX(-1);
+        }
+
+        .basmala-vector-image {
+            width: 200px;
+            height: auto;
+margin-bottom: 25px; /* هذه المسافة هي التي ستدفع الآية للأسفل */          
+  filter: drop-shadow(0 1px 1px rgba(0,0,0,0.05));
+  
+        }
+
+        .wedding-verse-box {
+            font-family: 'Amiri', serif;
+            font-size: 1.15rem;
+            line-height: 1.5;
+            color: var(--royal-burgundy);
+            font-weight: 700;
+            margin-bottom: 30px;
+            border-bottom: 1px double rgba(63, 0, 0, 0.3);
+            padding-bottom: 25px;
+        }
+
+        .family-invitation-parag {
+            font-family: 'Amiri', serif;
+            font-size: 1.25rem;
+            line-height: 1.9;
+            color: var(--text-dark);
+            margin-bottom: 30px;
+        }
+
+        .names-mid-royal {
+            font-family: 'Amiri', serif;
+            font-size: 3rem;
+            color: var(--royal-burgundy);
+            font-weight: 700;
+            margin: 20px 0;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.05);
+            letter-spacing: 1px;
+        }
+
+        .wedding-schedule-details {
+            font-family: 'Amiri', serif;
+            font-size: 1.25rem;
+            line-height: 1.8;
+            color: #360000;
+            margin-top: 20px;
+        }
+
+
+        /* --- الشريحة الثالثة: عهد العمر والتقويم --- */
+        .slide-promise-calendar {
+            width: 100%;
+            padding: 50px 20px;
+            background: linear-gradient(to bottom, #270000, var(--cream-ivory));
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            border-bottom: 2px solid var(--royal-burgundy);
+            max-width: 450px !important;
+        }
+
+        .vintage-parchment-card {
+            background-color: #ffffff;
+            border-radius: 24px;
+            padding: 40px 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.04);
+            border: 2px solid var(--royal-burgundy);
+            text-align: center;
+            position: relative;
+        }
+
+        .vintage-parchment-card::before {
+            content: '';
+            position: absolute;
+            top: 10px; left: 10px; right: 10px; bottom: 10px;
+            border: 1px solid rgba(72, 0, 7, 0.35);
+            border-radius: 14px;
+            pointer-events: none;
+        }
+
+        .parchment-title-arabic {
+            font-family: 'Amiri', serif;
+            font-size: 1.8rem;
+            color: var(--royal-burgundy);
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .parchment-text {
+            font-family: 'Amiri', serif;
+            font-size: 1.4rem;
+            line-height: 1.9;
+            color: var(--text-dark);
+            font-style: italic;
+        }
+
+        .calendar-card {
+             background-color: #ffffff;
+            border-radius: 24px;
+            padding: 40px 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.04);
+            border: 2px solid var(--royal-burgundy);
+            text-align: center;
+            position: relative;
+        }
+
+        .calendar-month-name-en {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.35rem;
+            color: var(--royal-burgundy);
+            font-weight: 700;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .calendar-grid-box {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 12px;
+            font-size: 0.95rem;
+            max-width: 310px;
+            margin: 0 auto;
+        }
+
+        .calendar-day-header {
+            font-weight: bold;
+            color: var(--royal-burgundy);
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .calendar-cell-day {
+            padding: 8px 0;
+            color: var(--text-dark);
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .highlighted-wedding-day {
+            color: #ffffff !important;
+            font-weight: bold;
+            z-index: 2;
+        }
+
+        .highlighted-wedding-day::before {
+            content: '\f004';
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute;
+            color: var(--royal-burgundy);
+            font-size: 2.2rem;
+            z-index: -1;
+            animation: beatWeddingHeart 1.2s infinite;
+        }
+
+
+        /* --- الشريحة الرابعة: برواز الصورة الشخصية --- */
+        .slide-couple-portrait {
+            width: 100%;
+            padding: 50px 20px;
+            background: linear-gradient(to bottom, var(--cream-ivory), #350010);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border-bottom: 2px solid var(--royal-burgundy);
+        }
+
+        .portrait-frame {
+            width: 100%;
+            max-width: 370px;
+            position: relative;
+            border-radius: 180px 180px 24px 24px;
+            overflow: hidden;
+            border: 5px solid #ffffff;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.08);
+        }
+
+        .portrait-image {
+            width: 100%;
+            height: auto;
+            display: block;
+            filter: contrast(1.03) brightness(1.02);
+        }
+
+
+        /* --- الشريحة الخامسة: العداد والموقع --- */
+        .slide-final-countdown-venue {
+            width: 100%;
+            padding: 50px 20px 140px 20px;
+            background-color: var(--cream-ivory);
+            text-align: center;
+        }
+
+        .timer-royal-title {
+            font-family: 'Alex Brush', cursive;
+            font-size: 3.5rem;
+            color: var(--royal-burgundy);
+            margin-bottom: 5px;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.02);
+        }
+
+        .timer-subtitle {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 35px;
+        }
+
+        .elegant-linear-timer {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 50px;
+        }
+
+        .timer-unit-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .timer-numeric-val {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.6rem;
+            font-weight: 400;
+            color: var(--royal-burgundy);
+            line-height: 1;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .timer-colon-divider {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.1rem;
+            color: var(--royal-burgundy);
+            margin-top: -12px;
+        }
+
+        .timer-label-ar-en {
+            font-size: 0.78rem;
+            color: var(--text-dark);
+            margin-top: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .venue-mosul-card {
+            background-color: #ffffff;
+            border-radius: 24px;
+            padding: 40px 20px;
+            box-shadow: 0 20px 45px rgba(0,0,0,0.04);
+            border: 3px solid var(--royal-burgundy);
+            text-align: center;
+            position: relative;
+        }
+
+        .venue-mosul-card::before {
+            content: '';
+            position: absolute;
+            top: 8px; left: 8px; right: 8px; bottom: 8px;
+            border: 1px dashed var(--royal-burgundy);
+            border-radius: 16px;
+            pointer-events: none;
+        }
+
+        .venue-icon-wrapper {
+            width: 60px;
+            height: 60px;
+            background-color: #f7ebf1;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 20px auto;
+            color: var(--royal-burgundy);
+            font-size: 1.8rem;
+            border: 2px solid var(--royal-burgundy);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .venue-title-en-lux {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.7rem;
+            color: var(--royal-burgundy);
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .venue-address-details {
+            font-family: 'Amiri', serif;
+            font-size: 1.35rem;
+            color: var(--text-dark);
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        .btn-gold-luxury {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, #6f262630, #570013, #b30121);
+            color: #fdfdfd;
+            text-decoration: none;
+            padding: 14px 30px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.25);
+            border: 1px solid #5a0b0b;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .btn-gold-luxury:hover {
+            transform: translateY(-3px) scale(1.02);
+        }
+
+        .wedding-hashtag-signature {
+            display: block;
+            margin-top: 45px;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            color: var(--royal-burgundy);
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+
+
+        /* --- 3. شريط التحكم السفلي العائم الذكي والراقي (الأوف وايت والعنابي) --- */
+        .bottom-frosted-action-bar {
+            position: absolute;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 88%;
+            height: 68px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 34px;
+            border: 2px solid var(--royal-burgundy);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 95;
+            padding: 0 10px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+
+        .envelope-opened .bottom-frosted-action-bar {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .dock-button-item {
+            background: none;
+            border: none;
+            color: var(--text-dark);
+            font-size: 0.75rem;
+            font-weight: 700;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            text-decoration: none;
+            font-family: 'Cairo', sans-serif;
+            transition: color 0.3s ease;
+        }
+
+        .dock-button-item i {
+            font-size: 1.4rem;
+            margin-bottom: 3px;
+            transition: transform 0.3s;
+            color: var(--primary-burgundy);
+        }
+
+        .dock-button-item:hover, .dock-button-item.active {
+            color: var(--royal-burgundy);
+        }
+
+        .dock-button-item:hover i {
+            transform: translateY(-3px);
+        }
+
+        /* زر الصوت الموسيقي المركزي الدائري المذهب العنابي */
+        .dock-button-item.music-center-btn {
+            background: radial-gradient(circle, var(--royal-burgundy) 0%, #1e0004 100%);
+            color: #ffffff;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            justify-content: center;
+            box-shadow: 0 8px 25px rgba(74, 1, 12, 0.3);
+            border: 2px solid #ffffff;
+        }
+
+        .dock-button-item.music-center-btn i {
+            margin-bottom: 0;
+            font-size: 1.35rem;
+            color: #ffffff;
+        }
+
+
+
+        /* --- نظام إشعار مخصص (Frosted Custom Toast) --- */
+        .frosted-system-toast {
+            position: absolute;
+            bottom: 110px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: rgba(61, 0, 7, 0.98);
+            color: #ffffff;
+            border: 1px solid var(--royal-gold);
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .frosted-system-toast.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+/* النصوص التي ستظهر عند التمرير */
+.fade-in-element {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 3s ease-out;
+}
+
+/* الكلاس الذي سيتفاعل ويظهر العناصر */
+.fade-in-element.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.bottom-frosted-action-bar {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: transparent; /* خلفية شفافة ليبقى التصميم نظيفاً */
+    backdrop-filter: none;
+    border: none;
+    box-shadow: none;
+    z-index: 999;
+display: none !important; /* مخفي في البداية */}
+
+/* نجعل الزر دائرياً صغيراً جداً ومميزاً */
+.music-center-btn {
+    width: 45px !important;
+    height: 45px !important;
+    border-radius: 50% !important;
+    background: var(--royal-burgundy) !important;
+    border: 1px solid var(--royal-gold) !important;
+    color: #fff !important;
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* هذا الكود هو الوحيد الذي نحتاجه لإظهار الزر */
+#myMusicBar {
+    display: none !important; /* مخفي في البداية */
+    position: fixed !important;
+    bottom: 20px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    z-index: 999999 !important;
+}
+
+#myMusicBar.show-me {
+    display: flex !important;
+}
+
+
+
+
+
+
+
+.draped-crystals {
+    position: absolute !important;
+    top: 0 !important; /* ليلتصق تماماً بأعلى الشاشة */
+    left: 0 !important;
+    width: 100% !important;
+    z-index: 10;
+    pointer-events: none;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+
+
+
+
+.swans-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding-bottom: 20px; /* ليترك مساحة تحت الصورة ولا تلتصق بالحافة */
+}
+
+.swans-container img {
+    transition: transform 0.5s ease;
+}
+
+/* لمسة جمالية: جعل الإوز ينبض ببطء */
+.swans-container img:hover {
+    transform: scale(1.05);
+}
+
+
+#mainInvitationBody {
+    display: none !important; /* هذا السطر سيجبر كل المحتوى على الاختفاء */
+    
+}
+
+/* الصندوق الجديد للملاحظات (نفس مواصفات صندوق القاعة) */
+.notes-card-luxury {
+    background-color: #ffffff;
+    border-radius: 24px;
+    padding: 30px 20px;
+    margin: 20px auto;
+    width: 100%;
+    max-width: 380px;
+    border: 3px solid var(--royal-burgundy); /* نفس حدود القاعة */
+    text-align: center;
+    position: relative;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.04);
+}
+
+.notes-card-luxury::before {
+    content: '';
+    position: absolute;
+    top: 8px; left: 8px; right: 8px; bottom: 8px;
+    border: 1px dashed var(--royal-burgundy); /* نفس المخطط الداخلي */
+    border-radius: 16px;
+    pointer-events: none;
+}
+
+.note-row {
+    font-family: 'Amiri', serif;
+    font-size: 1.5rem;
+    color: var(--royal-burgundy);
+    margin: 10px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+/* هذا الكود "الماسح" لكل الإطارات المزعجة */
+
+/* لضمان أن كل شريحة تأخذ مساحتها الكاملة */
+
+        /* --- المؤثرات والأنيميشن الحركي --- */
+        @keyframes floatSeal {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.04); }
+        }
+
+        @keyframes pulseText {
+            0% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        @keyframes swingChandelier {
+            0% { transform: rotate(-1.5deg); }
+            100% { transform: rotate(1.5deg); }
+        }
+
+        @keyframes beatWeddingHeart {
+            0% { transform: scale(1); }
+            30% { transform: scale(1.15); }
+            60% { transform: scale(1); }
+            90% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+
+        .content-hidden-area {
+            display: none;
+        }
+        /* هذا الكود سيلغي أي خط سفلي في أي مكان في الدعوة */
+div {
+    border-bottom: none !important;
+}
+    </style>
+</head>
+<body>
+
+    <!-- حاوية الموبايل الذكية الموحدة (متموضعة بالسنتر تماماً مية بالمية) -->
+  <div class="phone-container" id="appInvitationContainer">
+        
+        <!-- غلاف الفيديو الترحيبي (مرة واحدة فقط) -->
+        <div id="welcome-cover" onclick="this.style.display='none'">
+            <video 
+    id="inviteVideo" 
+    autoplay 
+    muted 
+    loop 
+    playsinline 
+    preload="metadata" 
+    poster="bic.jpg" 
+    style="width:100%; height:100%; object-fit:cover;">
+    <source src="m2.mp4" type="video/mp4">
+</video>
+        </div>
+       
+        <!-- 
+        ======================================================================
+        🎵 مكان تغيير ملف الموسيقى (الصوت) 🎵
+        قم بتغيير music.mp3 إلى اسم ملف الصوت الخاص بك، أو اتركه music.mp3 
+        وضع ملف الصوت بنفس المجلد مالت هذا الملف وسيعمل تلقائياً.
+        ======================================================================
+        -->
+        
+        <audio id="inviteSystemAudio" src="music.mp3" loop preload="auto"></audio>
+        <canvas id="petals-canvas"></canvas>
+        <!-- 1. شاشة الغلاف والظرف (تأثير الفتح وانقسام الظرف للجهتين بشكل هندسي 3D دقيق مئة بالمية) -->
+        <div id="envelope-wrapper">
+            <!-- النصف العلوي والسفلي للظرف باللون الأوف وايت العاجي الساحر مثل صور الفيديو بالملي -->
+            <div class="envelope-half-top"></div>
+            
+            <!-- زر الختم الورقي الدائري للتفاعل والفتح بالوسط مية بالمية بدون زحف صفح -->
+            <div class="seal-trigger-area" onclick="handleOpenEnvelopeAction()">
+                <div class="envelope-circle-paper">
+                    <span class="circle-names">
+                        Ali<br>&amp;<br>Fajr
+                        <span class="circle-leaf-left"><i class="fa-solid fa-leaf"></i></span>
+                        <span class="circle-leaf-right"><i class="fa-solid fa-leaf"></i></span>
+                    </span>
+                </div>
+                <div class="appuyez-arabic">انقر لفتح الدعوة </div>
+                <!-- الفاصل المذهب المتموج متموضع بالنص مية بالمية -->
+                <svg class="gold-divider-line" viewBox="0 0 300 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M10 10 C 30 20, 70 0, 90 10" stroke="#cfae70" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </div>
+
+            <div class="envelope-half-bottom"></div>
+            <div class="envelope-center-line"></div>
+        </div>
+<div id="mainInvitationBody" style="display: none;"> 
+    
+    <!-- الشريحة الثانية -->
+<div class="slide-royal-arch-card" id="invitationContentSlide">
+ <!-- الشريحة الثانية: كارت الدعوة الرسمي المقوس الأندلسي الفخم (الصورة download (2).jpg) -->
+                <div class="moorish-arch-card">
+                    <!-- تفاصيل ومحتوى النصوص متموضعة بالملي بداخل القوس العنابي الخاص بقالبك من صورة download (2).jpg -->
+                    <div class="text-inside-arch-canvas">
+                        <div class="basmala-text-royal ">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+                        <div style="clear: both; width: 100%; height: 20px;"></div>
+                        <div style="clear: both; width: 100%; height: 20px;"></div>
+
+                        <div class="wedding-verse-box  ">
+                            ﴿ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ﴾
+                        </div>
+
+                        <div class="family-invitation wedding-verse-box ">
+نتشرف بدعوتكم لحضور حفل زفاف    </div>
+
+                        <div class="names-mid-royal wedding-verse-box fade-in-element">عَلّيِ &amp; فَجْر</div>
+
+                        <div class="wedding-details-parag wedding-verse-box ">
+                            وذلك بمشيئة الله تعالى يوم السبت الموافق<br>
+<strong style="color: #4b0000 !important; font-size: 1.8rem !important; font-family: 'Amiri', serif !important; text-shadow: 1px 1px 2px rgba(78, 77, 75, 0.022) !important; display: block; margin: 15px 0;">
+    26 أيلول 2026
+</strong>                            في تمام الساعة الرابعه والنصف عصراً .<br>
+                            وبحضوركم تكتمل أنوار مسرتنا.
+                        </div>
+                    </div>
+                </div>
+                
+            </div>    
+
+    <!-- الشريحة الثالثة -->
+<div class="slide-promise-calendar ">
+                
+                <!-- هذا هو الكود الجديد الذي يضع النص فوق الصورة -->
+<!-- استخدمي هذا الكود فقط، بدون أي div إضافي له حدود أو خلفية -->
+<div style="width: 100%; position: relative; margin-top: -40px; padding: 0 10px; ">
+    <img src="download11.png" style="width: 100%; height: auto; display: block; margin: 0 auto;">
+    
+    <!-- النصوص فوق الصورة -->
+    <div style="position: absolute; top: 15%; width: 100%; text-align: center; color: #ffffff; padding: 0 100px;">
+        <div style="font-family: 'Amiri', serif; font-size: 1.5rem; margin-bottom: 10px ;">عهد العمر</div>
+        <div style="font-family: 'Amiri', serif; line-height: 1.5; font-size: 1.2rem;">
+             أهلاً بك في حياتي. في قلبي. وحاضري وكل خطواتي..
+            <br> اليوم تبدأ رحلتنا معاً بكل حب ومودة،
+             <br> أعاهدك أن أكون رفيقك الأوفى بلا حواجز ولا حدود.. 
+             <br> وأن تتشابك أيدينا كما هي قلوبنا للأبد.
+        </div>
+    </div>
+</div>
+
+
+
+                <div class="calendar-card">
+                    <div class="calendar-month-name-en">September 2026 / سبتمبر</div>
+                    
+                    <div class="calendar-grid-box">
+                        <div class="calendar-day-header">أحد</div>
+                        <div class="calendar-day-header">اثنين</div>
+                        <div class="calendar-day-header">ثلاثاء</div>
+                        <div class="calendar-day-header">أربعاء</div>
+                        <div class="calendar-day-header">خميس</div>
+                        <div class="calendar-day-header">جمعة</div>
+                        <div ="calendar-day-header">سبت</div>
+                        
+                        <!-- توزيع الأيام بما يتوافق مع سبتمبر 2026 (يبدأ بيوم الثلاثاء) -->
+                        <div></div><div></div>
+                        <div class="calendaclassr-cell-day">1</div>
+                        <div class="calendar-cell-day">2</div>
+                        <div class="calendar-cell-day">3</div>
+                        <div class="calendar-cell-day">4</div>
+                        <div class="calendar-cell-day">5</div>
+                        <div class="calendar-cell-day">6</div>
+                        <div class="calendar-cell-day">7</div>
+                        <div class="calendar-cell-day">8</div>
+                        <div class="calendar-cell-day">9</div>
+                        <div class="calendar-cell-day">10</div>
+                        <div class="calendar-cell-day">11</div>
+                        <div class="calendar-cell-day">12</div>
+                        <div class="calendar-cell-day">13</div>
+                        <div class="calendar-cell-day">14</div>
+                        <div class="calendar-cell-day">15</div>
+                        <div class="calendar-cell-day">16</div>
+                        <div class="calendar-cell-day">17</div>
+                        <div class="calendar-cell-day">18</div>
+                        <div class="calendar-cell-day">19</div>
+                        <div class="calendar-cell-day">20</div>
+                        <div class="calendar-cell-day">21</div>
+                        <div class="calendar-cell-day">22</div>
+                        <div class="calendar-cell-day">23</div>
+                        <div class="calendar-cell-day">24</div>
+                        <div class="calendar-cell-day">25</div>
+                        <!-- يوم السبت 26 سبتمبر ميزناه بقلب عنابي نابض -->
+                        <div class="calendar-cell-day highlighted-wedding-day">26</div>
+                        <div class="calendar-cell-day">27</div>
+                        <div class="calendar-cell-day">28</div>
+                        <div class="calendar-cell-day">29</div>
+                        <div class="calendar-cell-day">30</div>
+                    </div>
+                </div>
+
+            </div>    
+
+    <!-- الشريحة الخامسة: العداد والبجعات -->
+    <div class="slide-final-countdown-venue" id="locationDetailsSlide">
+
+            <!-- الشريحة الخامسة: العداد التنازلي الملكي وموقع قاعة My City VIP بالموصل -->
+<div class="slide-final-countdown-venue" id="locationDetailsSlide" style="background-color: var(--cream-ivory); padding: 20px 20px 140px 20px; display: flex; flex-direction: column; align-items: center;">
+
+    <div style="position: relative; width: 100%; max-width: 400px; height: 650px; border-radius: 200px 200px 40px 40px; overflow: hidden; border: 3px solid var(--royal-gold); box-shadow: 0 15px 40px rgba(0,0,0,0.3); display: flex; flex-direction: column; justify-content: flex-end;">
+        
+        <img src="s.jpg"style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1;">
+        
+        <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.2); z-index: 2;"></div>
+
+        <div style="position: relative; z-index: 3; padding-bottom: 180px; text-align: center; width: 100%;">
+            <div class="timer-royal-title" style="color: #ffffff; font-size: 3.5rem; text-shadow: 2px 2px 10px rgba(0,0,0,0.7); margin-bottom: 5px;">La Célébration</div>
+            <div class="timer-royal-title" style="color: #ffffff; font-size: 3rem; text-shadow: 2px 2px 10px rgba(0,0,0,0.7); margin-top: -15px;">Commence</div>
+            
+            <div class="timer-subtitle" style="color: #faf6f0; font-weight: bold; margin-bottom: 20px; text-shadow: 1px 1px 5px rgba(0,0,0,0.6);">متبقي على ليلتنا الموعودة</div>
+
+            <div class="elegant-linear-timer" style="justify-content: center; gap: 15px;">
+                <div class="timer-unit-container">
+                    <span class="timer-numeric-val" id="daysVal" style="color: #f5f3f0; font-size: 3.5rem; text-shadow: 2px 2px 5px rgba(0,0,0,0.5);">00</span>
+                    <span style="color: #ffffff; font-size: 0.75rem; font-weight: bold;">أيام</span>
+                </div>
+                <div class="timer-colon-divider" style="color: #f5f3f0;">:</div>
+                <div class="timer-unit-container">
+                    <span class="timer-numeric-val" id="hoursVal" style="color:#f5f3f0; font-size: 3.5rem; text-shadow: 2px 2px 5px rgba(0,0,0,0.5);">00</span>
+                    <span style="color: #ffffff; font-size: 0.75rem; font-weight: bold;">ساعات</span>
+                </div>
+                <div class="timer-colon-divider" style="color: #f5f3f0;">:</div>
+                <div class="timer-unit-container">
+                    <span class="timer-numeric-val" id="minsVal" style="color: #f5f3f0; font-size: 3.5rem; text-shadow: 2px 2px 5px rgba(0,0,0,0.5);">00</span>
+                    <span style="color: #ffffff; font-size: 0.75rem; font-weight: bold;">دقائق</span>
+                </div>
+                <div class="timer-colon-divider" style="color: #f5f3f0;">:</div>
+                <div class="timer-unit-container">
+                    <span class="timer-numeric-val" id="secsVal" style="color: #f5f3f0; font-size: 3.5rem; text-shadow: 2px 2px 5px rgba(0,0,0,0.5);">00</span>
+                    <span style="color: #ffffff; font-size: 0.75rem; font-weight: bold;">ثواني</span>
+                </div>
+                
+            </div>
+
+
+
+
+
+
+            
+            <div style="position: absolute; bottom: 5px; left: 0; width: 100%; display: flex; justify-content: center; z-index: 10;">
+    <img src="wwwzzz.png" style="width: 350px; height: auto;">
+</div>
+        </div>
+        
+        
+    </div>
+
+    <div class="venue-mosul-card" style="margin-top: 30px; width: 100%; max-width: 380px;">
+        <div class="venue-icon-wrapper"><i class="fa-solid fa-map-location-dot"></i></div>
+        <div class="venue-title-en-lux   fade-in-element.is-visible">My City VIP </div>
+        <div class="venue-address-details   fade-in-element.is-visible">قاعة ماي سيتي في آي بي <br> الغابات قرب حديقة الشعب
+        <a href="https://maps.app.goo.gl/sPsxfuviifRqN419A" target="_blank" class="btn-gold-luxury"><i class="fa-solid fa-compass"></i> انقر لعرض موقع القاعة</a>
+    </div>
+</div>
+
+        <!-- 4. نافذة تأكيد الحضور RSVP Overlay -->
+        
+
+           
+
+        <!-- إشعار مخصص تفاعلي (System Custom Toast) -->
+        <div class="frosted-system-toast" id="systemCustomNotification">تم فتح الدعوة بنجاح!</div>
+<!-- في نهاية الـ phone-container، قبل إغلاقه مباشرة -->
+<!-- زر الموسيقى بالزاوية السفلية اليمنى -->
+<!-- التعديل هنا: غيرنا الـ bottom والـ right ليصبح داخل الإطار -->
+<div id="myMusicBar" style="display: none !important; position: fixed !important; bottom: 40px !important; right: 350px !important; z-index: 999999 !important;">
+    <button onclick="togglePlayStateMusic()" style="width: 50px; height: 50px; border-radius: 50%; background: #4b0000; border: 2px solid white; color: white; cursor: pointer; display: flex; justify-content: center; align-items: center; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
+        <i class="fa-solid fa-music" id="bottomMusicIcon"></i>
+    </button>
+</div>
+</div>
+</div>    
+<!-- صندوق الملاحظات الهامة - عدلتُ لكِ الـ margin ليصعد للأعلى -->
+<!-- صندوق الملاحظات الجديد المنسق -->
+<!-- صندوق الملاحظات بخلفية download (1).jpg -->
+
+
+
+<div class="notes-card-luxury " style="
+    margin-top: -200px !important; 
+    background-image: url('download (1).jpg') !important; 
+    background-size: cover !important; 
+    background-position: center !important; 
+    border: 3px solid var(--royal-gold) !important;
+">
+    <div class="note-row fade-in-element" style="color: #ffffff !important;">
+        <i class="fa-solid fa-camera-slash"></i>
+        <span>يُمنع التصوير منعاً باتاً</span>
+    </div>
+    <div class="note-row fade-in-element" style="color: #ffffff !important;">
+        <i class="fa-solid fa-ban"></i>
+        <span>لطفاً جنة الأطفال منازلهم</span>
+    </div>
+</div>
+</div>
+</div>
+</div>
+</div>
+        <!-- تأثير تساقط بتلات الورد بالكانفس لسرعة عالية بدون أي بطء بالجهاز -->
+
+        <!-- 2. محتويات الدعوة الداخلية بالكامل تظهر عند الفتح -->
+
+
+
+
+
+
+
+
+
+        
+
+    <script>
+     
+    // دالة تفعيل حركة انقسام الظرف
+    function handleOpenEnvelopeAction() {
+    const envelope = document.getElementById('envelope-wrapper');
+    const container = document.getElementById('appInvitationContainer');
+    const mainBody = document.getElementById('mainInvitationBody'); 
+const video = document.getElementById('inviteVideo');
+    video.play();
+    // تشغيل الفيديو والموسيقى بقوة عند النقر
+    const music = document.getElementById('inviteSystemAudio');
+    video.play().catch(e => console.log("Video play error: ", e));
+    music.play().catch(e => console.log("Audio play error: ", e));
+
+    // حركة فتح الظرف
+    envelope.classList.add('envelope-opened');
+    mainBody.style.display = 'block'; 
+    mainBody.style.setProperty('display', 'block', 'important');
+    
+    container.style.overflowY = 'auto'; 
+    
+    setTimeout(() => {
+        envelope.style.display = 'none';
+        const bar = document.getElementById('myMusicBar');
+        bar.style.display = 'flex';
+        bar.style.setProperty('display', 'flex', 'important');
+        startAutoScroll();
+    }, 1500);
+
+    runRoseRainAnimation();
+}
+// دالة التمرير التلقائي البطيء
+// دالة التمرير التلقائي المحدثة لتتوافق مع الهواتف
+// دالة التمرير التلقائي مع تحكم كامل للمستخدم
+function startAutoScroll() {
+    const container = document.getElementById('appInvitationContainer');
+    let isAutoScrolling = true;
+    const scrollSpeed = 0.5;
+
+    // وظيفة إيقاف التمرير التلقائي
+    function stopAutoScroll() {
+        if (isAutoScrolling) {
+            isAutoScrolling = false;
+        }
+    }
+
+    // إضافة مستمع للأحداث: إذا لمس المستخدم الشاشة أو حركها، يتوقف التمرير فوراً
+    container.addEventListener('touchstart', stopAutoScroll, { once: true });
+    container.addEventListener('wheel', stopAutoScroll, { once: true });
+
+    // حركة التمرير
+    function step() {
+        if (!isAutoScrolling) return; // توقف فوراً إذا لمس المستخدم الشاشة
+
+        if (container.scrollTop + container.clientHeight < container.scrollHeight) {
+            container.scrollTop += scrollSpeed;
+            requestAnimationFrame(step);
+        } else {
+            isAutoScrolling = false; // توقف عند الوصول للنهاية
+        }
+    }
+
+    // بدء التمرير بعد تأخير بسيط
+    setTimeout(() => {
+        requestAnimationFrame(step);
+    }, 2000);
+}
+
+
+
+    // دالة تشغيل وكتم الموسيقى
+    function togglePlayStateMusic() {
+        const music = document.getElementById('inviteSystemAudio');
+        const icon = document.getElementById('bottomMusicIcon');
+        
+        if (music.paused) {
+            music.play();
+            icon.className = "fa-solid fa-music fa-spin";
+            fireSystemToastNotification("تم تشغيل نغمة الخلفية ♪");
+            
+        } else {
+            music.pause();
+            icon.className = "fa-solid fa-volume-xmark";
+            fireSystemToastNotification("تم كتم نغمة الخلفية");
+        }
+    }
+
+    // دالة الإشعارات الفورية
+    function fireSystemToastNotification(messageText) {
+        const toast = document.getElementById('systemCustomNotification');
+        toast.innerText = messageText;
+        toast.classList.add('active');
+        setTimeout(() => {
+            toast.classList.remove('active');
+        }, 3000);
+    }
+
+    // التنقل السلس
+    function scrollToVenueDetailsSection(sectionId) {
+        const section = document.getElementById(sectionId);
+        if (section) {
+            section.scrollIntoView({ behavior: 'smooth' });
+        }
+    }
+
+
+    // العداد التنازلي الموحد (تم دمج التكرار في دالة واحدة)
+    function initWeddingTimer() {
+        const targetWeddingDate = new Date("September 26, 2026 16:30:00").getTime();
+
+        setInterval(function() {
+            const now = new Date().getTime();
+            const difference = targetWeddingDate - now;
+
+            if (difference > 0) {
+                const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const mins = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+                const secs = Math.floor((difference % (1000 * 60)) / 1000);
+
+                document.getElementById("daysVal").innerHTML = days < 10 ? "0" + days : days;
+                document.getElementById("hoursVal").innerHTML = hours < 10 ? "0" + hours : hours;
+                document.getElementById("minsVal").innerHTML = mins < 10 ? "0" + mins : mins;
+                document.getElementById("secsVal").innerHTML = secs < 10 ? "0" + secs : secs;
+            }
+        }, 1000);
+    }
+
+    // استدعاء العداد
+    initWeddingTimer();
+
+ // مراقب التمرير (Intersection Observer)
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+        }
+    });
+}, { threshold: 0.1 }); // يظهر العنصر عندما يظهر 10% منه على الشاشة
+
+// تطبيق المراقب على كل العناصر التي تحمل كلاس fade-in-element
+document.querySelectorAll('.fade-in-element').forEach(el => {
+    observer.observe(el);
+});
+</script>
+</body>
+</html>
